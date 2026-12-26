@@ -1,0 +1,14 @@
+# APRS Dash: skopiuj do /etc/aprs-dash/config.toml. Kazde pole jest opcjonalne.
+
+listen = ":80"
+
+[station]
+# Puste = znak i polozenie z wlasnego bikonu Direwolfa (PBEACON).
+call = ""
+# lat = 52.2300
+# lon = 21.0100
+
+[direwolf]
+unit = "direwolf"        # usluga systemd, z ktorej dziennika czytamy
+process = "direwolf"
+aprsis_port = 14580      # po tym porcie poznajemy polaczenie z APRS-IS
