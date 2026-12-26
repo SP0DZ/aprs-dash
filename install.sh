@@ -30,7 +30,7 @@ if [ "$CMD" = uninstall ]; then
   systemctl daemon-reload 2>/dev/null || true
   say "Usunieto program i usluge."
   if ask "Usunac takze ustawienia i zebrane dane ($CFGDIR, /var/lib/aprs-dash)?"; then
-    rm -rf "$CFGDIR" /var/lib/aprs-dash /var/lib/private/aprs-dash; say "Usunieto."
+    rm -rf "$CFGDIR" /var/lib/aprs-dash /var/lib/private/aprs-dash; userdel aprs-dash 2>/dev/null || true; say "Usunieto."
   else say "Zostawiono $CFGDIR i /var/lib/aprs-dash."; fi
   exit 0
 fi
@@ -60,7 +60,7 @@ for f in "aprs-dash-$A" aprs-dash.service config.example.toml; do
 done
 
 if [ -e "$BIN" ] && [ -e "$CFGDIR/config.toml" ]; then
-  say "Aktualizacja, $CFGDIR/config.toml zostaje bez zmian."
+  say "Aktualizacja, ustawienia z $CFGDIR/config.toml zostaja."
 else
   if ! systemctl cat direwolf.service >/dev/null 2>&1; then
     say "Uwaga: nie ma uslugi direwolf.service. Dashboard czyta jej dziennik, wiec Direwolf musi dzialac jako usluga systemd."
@@ -72,11 +72,29 @@ else
   fi
 fi
 
-install -d -m 755 "$CFGDIR"
+install -d "$CFGDIR"
+FRESH=0
 if [ ! -e "$CFGDIR/config.toml" ]; then
+  FRESH=1
   sed "s/^listen = \":80\"/listen = \":$PORT\"/" "$tmp/config.example.toml" > "$CFGDIR/config.toml"
-  chmod 644 "$CFGDIR/config.toml"
 fi
+# Wlasny uzytkownik bez logowania. Moze zapisac tylko config.toml (ekran Ustawienia) i swoje dane.
+# Usluga z wersji 0.1 miala uzytkownika tymczasowego o tej samej nazwie: dopoki dziala, konta nie da sie zalozyc.
+systemctl stop aprs-dash 2>/dev/null || true
+for g in audio dialout; do getent group "$g" >/dev/null || groupadd --system "$g"; done
+grep -q '^aprs-dash:' /etc/passwd || useradd --system --user-group --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin aprs-dash
+# Haslo do Ustawien: gdy nie ma go w pliku, losujemy i pokazujemy na koncu.
+PASS=""
+if ! grep -Eq '^[[:space:]]*password[[:space:]]*=' "$CFGDIR/config.toml"; then
+  grep -Eq '^[[:space:]]*\[control\]' "$CFGDIR/config.toml" || printf '\n[control]\n' >> "$CFGDIR/config.toml"
+  PASS=new; sed -i '/^[[:space:]]*\[control\]/a password = ""' "$CFGDIR/config.toml"
+elif [ "$FRESH" = 1 ]; then PASS=new; fi
+if [ -n "$PASS" ]; then
+  PASS="$(tr -dc 'a-hjkmnp-z2-9' < /dev/urandom | head -c 12)"
+  sed -i "s/^\([[:space:]]*password[[:space:]]*=[[:space:]]*\)\"\"/\1\"$PASS\"/" "$CFGDIR/config.toml"
+fi
+chown -R aprs-dash:aprs-dash "$CFGDIR"
+chmod 750 "$CFGDIR"; chmod 640 "$CFGDIR/config.toml"
 install -m 755 "$tmp/aprs-dash-$A" "$BIN"
 install -m 644 "$tmp/aprs-dash.service" "$UNIT"
 systemctl daemon-reload
@@ -89,3 +107,4 @@ ip="$(hostname -I 2>/dev/null | awk '{print $1}')"; [ -n "$ip" ] || ip="ADRES-ST
 port="$(sed -n 's/^listen = ".*:\([0-9]*\)".*/\1/p' "$CFGDIR/config.toml")"
 host="http://$ip"; [ "${port:-80}" = 80 ] || host="$host:$port"
 say "Gotowe, wersja $("$BIN" -version). Dashboard dziala na: $host"
+if [ -n "$PASS" ]; then say "Haslo do ekranu Ustawienia: $PASS (zmienisz je na tym ekranie)"; fi

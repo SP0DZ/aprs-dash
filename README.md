@@ -7,9 +7,9 @@ _Dashboard for an APRS station running Dire Wolf — a single Go program, no web
 
 ## Co to jest / What it is
 
-**PL:** Radar pokazuje na mapie stacje, które słyszy Twój digipeater lub iGate, ze śladami ruchu. Kolor mówi, czy stację słychać wprost, przez digi czy z internetu. Są też lista stacji, surowe pakiety na żywo oraz stan: ruch w godzinach, kogo słychać bezpośrednio, kto powtarza Twój bikon i czy dźwięk z radia nie jest za głośny. Działa na telefonie i dużym ekranie. Cztery języki: polski, angielski, niemiecki, szwedzki.
+**PL:** Radar pokazuje na mapie stacje, które słyszy Twój digipeater lub iGate, ze śladami ruchu. Kolor mówi, czy stację słychać wprost, przez digi czy z internetu. Są też lista stacji, surowe pakiety na żywo oraz stan: ruch w godzinach, kogo słychać bezpośrednio, kto powtarza Twój bikon i czy dźwięk z radia nie jest za głośny. Na górze każdego ekranu jest ostatnia odebrana ramka z kompasem. W Ustawieniach, po podaniu hasła, zmienisz znak, położenie, poziomy audio (mikser ALSA) i moduł radiowy SA818. Działa na telefonie i dużym ekranie. Cztery języki: polski, angielski, niemiecki, szwedzki.
 
-**EN:** The radar maps the stations your digipeater or iGate hears, with their tracks. The colour tells whether a station is heard directly, via a digi or from the internet. There is also a station list, live raw packets and a status screen: traffic per hour, who is heard directly, who repeats your beacon and whether the radio audio is too loud. Works on a phone and on a large screen. Four languages: Polish, English, German, Swedish.
+**EN:** The radar maps the stations your digipeater or iGate hears, with their tracks. The colour tells whether a station is heard directly, via a digi or from the internet. There is also a station list, live raw packets and a status screen: traffic per hour, who is heard directly, who repeats your beacon and whether the radio audio is too loud. The last received frame, with a compass, is on top of every screen. In Settings, behind a password, you can change the callsign, position, audio levels (ALSA mixer) and the SA818 radio module. Works on a phone and on a large screen. Four languages: Polish, English, German, Swedish.
 
 | Stacje / Stations | Stan / Status |
 |---|---|
@@ -18,6 +18,10 @@ _Dashboard for an APRS station running Dire Wolf — a single Go program, no web
 | Pakiety / Packets | Telefon / Phone |
 |---|---|
 | ![Pakiety](docs/packets.png) | <img src="docs/phone.png" width="260" alt="Telefon"> |
+
+| Audio | SA818 |
+|---|---|
+| ![Audio](docs/set-audio.png) | ![SA818](docs/set-sa818.png) |
 
 _Zrzuty pochodzą z trybu demo, znaki są zmyślone. / Screenshots come from the demo mode, the callsigns are made up._
 
@@ -37,15 +41,17 @@ sudo sh install.sh
 
 Inny port / a different port: `sudo APRS_PORT=8080 sh install.sh`
 
-**PL:** Instalator rozpoznaje procesor, sprawdza sumy SHA-256 i nie nadpisuje istniejącego `config.toml`. Znak i położenie stacji program bierze z jej własnego bikonu (`PBEACON`), a możesz je też wpisać w `/etc/aprs-dash/config.toml`.
+**PL:** Instalator rozpoznaje procesor, sprawdza sumy SHA-256 i nie nadpisuje istniejącego `config.toml`. Na końcu wypisuje wylosowane hasło do Ustawień. Znak i położenie stacji program bierze z jej własnego bikonu (`PBEACON`), a możesz je też wpisać w Ustawieniach.
 
-**EN:** The installer detects the CPU, verifies the SHA-256 sums and never overwrites an existing `config.toml`. The callsign and position are taken from the station's own beacon (`PBEACON`); you can also set them in `/etc/aprs-dash/config.toml`.
+**EN:** The installer detects the CPU, verifies the SHA-256 sums and never overwrites an existing `config.toml`. At the end it prints a random password for Settings. The callsign and position are taken from the station's own beacon (`PBEACON`); you can also set them in Settings.
 
-**Strona tylko pokazuje dane**: nie steruje Dire Wolfem, nie ma hasła i działa jako użytkownik bez uprawnień. Używa HTTP bez szyfrowania. / **The page only shows data**: it does not control Dire Wolf, has no password and runs as an unprivileged user. It uses plain HTTP.
+**PL:** Podgląd widzi każdy, kto otworzy stronę. Ustawienia wymagają hasła i domyślnie działają tylko z sieci lokalnej (oraz przez Tailscale). Program nie steruje Dire Wolfem i działa jako osobny użytkownik bez praw roota. Strona używa HTTP bez szyfrowania. Zakładka SA818 pojawia się, gdy istnieje `/opt/sa818/sa818.json` albo port jest wpisany w `config.toml` (sekcja `radio`). Do miksera potrzebny jest pakiet `alsa-utils`.
+
+**EN:** Anyone who opens the page can view it. Settings need a password and by default work only from the local network (and over Tailscale). The program does not control Dire Wolf and runs as its own user without root rights. The page uses plain HTTP. The SA818 tab appears when `/opt/sa818/sa818.json` exists or the port is set in `config.toml` (`radio` section). The mixer needs the `alsa-utils` package.
 
 ## Klawisze / Keys
 
-`R` `S` `P` `I` `O` ekrany / screens · `↑` `↓` zasięg / range · `←` `→` okres / period
+`R` `S` `P` `I` `U` `O` ekrany / screens · `↑` `↓` zasięg / range · `←` `→` okres / period
 
 ## Aktualizacja i odinstalowanie / Update and uninstall
 

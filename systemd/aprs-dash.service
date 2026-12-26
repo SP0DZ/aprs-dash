@@ -4,9 +4,10 @@ After=network-online.target direwolf.service
 Wants=network-online.target
 
 [Service]
-# Wlasny, tymczasowy uzytkownik bez praw: dashboard tylko czyta dziennik Direwolfa.
-DynamicUser=yes
-SupplementaryGroups=systemd-journal
+# Wlasny uzytkownik bez praw roota; zaklada go instalator. Grupy: dziennik Direwolfa, mikser, port SA818.
+User=aprs-dash
+Group=aprs-dash
+SupplementaryGroups=systemd-journal audio dialout
 ExecStart=/usr/local/bin/aprs-dash -config /etc/aprs-dash/config.toml
 Restart=always
 RestartSec=5
@@ -16,7 +17,16 @@ AmbientCapabilities=CAP_NET_BIND_SERVICE
 CapabilityBoundingSet=CAP_NET_BIND_SERVICE
 NoNewPrivileges=yes
 ProtectHome=yes
-PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+# config.toml zapisuje ekran Ustawienia
+ReadWritePaths=/etc/aprs-dash
+# Z urzadzen tylko karta dzwiekowa i porty szeregowe
+DevicePolicy=closed
+DeviceAllow=char-alsa rw
+DeviceAllow=char-ttyS rw
+DeviceAllow=char-ttyUSB rw
+DeviceAllow=char-ttyAMA rw
 
 [Install]
 WantedBy=multi-user.target

@@ -1,4 +1,5 @@
 # APRS Dash: skopiuj do /etc/aprs-dash/config.toml. Kazde pole jest opcjonalne.
+# Znak, polozenie i logowanie zmienisz tez na stronie, na ekranie Ustawienia.
 
 listen = ":80"
 
@@ -7,6 +8,21 @@ listen = ":80"
 call = ""
 # lat = 52.2300
 # lon = 21.0100
+town = ""                # miejscowosc pod znakiem
+flag = true              # znak na tle flagi kraju
+
+[audio]
+card = "0"               # karta z ADEVICE w direwolf.conf; poziomy zmienisz na stronie
+
+[radio]
+# Port modulu SA818. Puste = z pliku /opt/sa818/sa818.json, "off" = bez modulu.
+port = ""
+
+[control]
+# Haslo otwiera ekran Ustawienia. Co najmniej 8 znakow. Puste = tylko podglad.
+password = ""
+# Skad mozna sie zalogowac: "local" = z sieci lokalnej i przez Tailscale, "public" = takze z internetu.
+login = "local"
 
 [direwolf]
 unit = "direwolf"        # usluga systemd, z ktorej dziennika czytamy
