@@ -7,29 +7,54 @@ _Dashboard for an APRS station running Dire Wolf — a single Go program, no web
 
 ## Co to jest / What it is
 
-**PL:** Radar pokazuje na mapie stacje, które słyszy Twój digipeater lub iGate, ze śladami ruchu. Kolor mówi, czy stację słychać wprost, przez digi czy z internetu. Są też lista stacji, surowe pakiety na żywo oraz stan: ruch w godzinach, kogo słychać bezpośrednio, kto powtarza Twój bikon i czy dźwięk z radia nie jest za głośny. Na górze każdego ekranu jest ostatnia odebrana ramka z kompasem. W Ustawieniach, po podaniu hasła, zmienisz znak, położenie, poziomy audio (mikser ALSA) i moduł radiowy SA818. Działa na telefonie i dużym ekranie. Cztery języki: polski, angielski, niemiecki, szwedzki.
+**PL:** Radar pokazuje na mapie stacje, które słyszy Twój digipeater lub iGate, ze śladami ruchu i drogą ostatniego pakietu.
 
-**EN:** The radar maps the stations your digipeater or iGate hears, with their tracks. The colour tells whether a station is heard directly, via a digi or from the internet. There is also a station list, live raw packets and a status screen: traffic per hour, who is heard directly, who repeats your beacon and whether the radio audio is too loud. The last received frame, with a compass, is on top of every screen. In Settings, behind a password, you can change the callsign, position, audio levels (ALSA mixer) and the SA818 radio module. Works on a phone and on a large screen. Four languages: Polish, English, German, Swedish.
+- **Trzy mapy:** sam zarys, własna mapa dróg zapisana na stacji (działa bez internetu) i OpenStreetMap. Zoom od 500 m do 400 km, śledzenie wybranej stacji.
+- **Własne obiekty:** klikasz miejsce na mapie i nadajesz obiekt przez radio lub APRS-IS, z planem, edycją i odwołaniem.
+- **Wiadomości:** pisanie i odbieranie, z ponawianiem do potwierdzenia.
+- **Statystyki:** od doby do roku, zasięg w 16 kierunkach, kogo słychać wprost i kto powtarza Twój bikon.
+- **Ustawienia na hasło:** położenie na mapie z celownikiem i przelicznikiem lokatora, mapy na zapas, mikser ALSA, moduł radiowy SA818.
+- **Pomoc** na stronie, do wydrukowania. Działa na telefonie i dużym ekranie. Cztery języki: polski, angielski, niemiecki, szwedzki.
 
-| Stacje / Stations | Stan / Status |
+**EN:** The radar maps the stations your digipeater or iGate hears, with their tracks and the path of the latest packet.
+
+- **Three maps:** outline only, a road map stored on the station (works offline) and OpenStreetMap. Zoom from 500 m to 400 km; the map can follow a chosen station.
+- **Your own objects:** click a place on the map and send an object by radio or APRS-IS, with a schedule, editing and recall.
+- **Messages:** write and receive, repeated until confirmed.
+- **Statistics:** from a day to a year, range in 16 directions, who is heard directly and who repeats your beacon.
+- **Settings behind a password:** position on a map with a crosshair and locator conversion, maps for offline use, ALSA mixer, SA818 radio module.
+- **Help** built in and printable. Works on a phone and on a large screen. Four languages: Polish, English, German, Swedish.
+
+| Mapa OSM / OSM map | Statystyki / Statistics |
 |---|---|
-| ![Stacje](docs/stations.png) | ![Stan](docs/state.png) |
+| ![Mapa OSM](docs/map-osm.png) | ![Statystyki](docs/state.png) |
 
-| Pakiety / Packets | Telefon / Phone |
+| Własny obiekt / Your own object | Położenie stacji / Station position |
 |---|---|
-| ![Pakiety](docs/packets.png) | <img src="docs/phone.png" width="260" alt="Telefon"> |
+| ![Obiekt](docs/object.png) | ![Położenie](docs/set-place.png) |
+
+| Mapy na zapas / Maps for offline use | Pomoc / Help |
+|---|---|
+| ![Mapy](docs/set-maps.png) | ![Pomoc](docs/help-topic.png) |
+
+| Stacje / Stations | Pakiety / Packets |
+|---|---|
+| ![Stacje](docs/stations.png) | ![Pakiety](docs/packets.png) |
 
 | Audio | SA818 |
 |---|---|
 | ![Audio](docs/set-audio.png) | ![SA818](docs/set-sa818.png) |
 
-_Zrzuty pochodzą z trybu demo, znaki są zmyślone. / Screenshots come from the demo mode, the callsigns are made up._
+<img src="docs/phone.png" width="260" alt="Telefon / Phone">
+
+_Zrzuty pochodzą z trybu demo, znaki są zmyślone. Mapy: © OpenStreetMap. / Screenshots come from the demo mode, the callsigns are made up. Maps: © OpenStreetMap._
 
 ## Wymagania / Requirements
 
 - Linux (arm64, armv6/armv7, amd64), `systemd`, `curl`. / Linux (arm64, armv6/armv7, amd64), `systemd`, `curl`.
 - [Dire Wolf](https://github.com/wb2osz/direwolf) jako usługa systemd (`direwolf.service`): dashboard czyta jej dziennik. / running as a systemd service (`direwolf.service`): the dashboard reads its journal.
-- Podkład mapy obejmuje na razie Polskę i okolice. Gdzie indziej radar działa, ale bez mapy pod spodem. / The background map currently covers Poland and its surroundings. Elsewhere the radar works without it.
+- Obiekty i wiadomości przez radio wymagają `KISSPORT 8001` w `direwolf.conf`. / Objects and messages by radio need `KISSPORT 8001` in `direwolf.conf`.
+- Mapa RADAR (sam zarys) obejmuje Polskę i okolice; mapy DROGI i OSM działają wszędzie. / The RADAR map (outline only) covers Poland and its surroundings; the ROADS and OSM maps work everywhere.
 
 ## Instalacja / Install
 
@@ -45,13 +70,13 @@ Inny port / a different port: `sudo APRS_PORT=8080 sh install.sh`
 
 **EN:** The installer detects the CPU, verifies the SHA-256 sums and never overwrites an existing `config.toml`. At the end it prints a random password for Settings. The callsign and position are taken from the station's own beacon (`PBEACON`); you can also set them in Settings.
 
-**PL:** Podgląd widzi każdy, kto otworzy stronę. Ustawienia wymagają hasła i domyślnie działają tylko z sieci lokalnej (oraz przez Tailscale). Program nie steruje Dire Wolfem i działa jako osobny użytkownik bez praw roota. Strona używa HTTP bez szyfrowania. Zakładka SA818 pojawia się, gdy istnieje `/opt/sa818/sa818.json` albo port jest wpisany w `config.toml` (sekcja `radio`). Do miksera potrzebny jest pakiet `alsa-utils`.
+**PL:** Podgląd widzi każdy, kto otworzy stronę. Ustawienia wymagają hasła i domyślnie działają tylko z sieci lokalnej (oraz przez Tailscale). Link do rozdawania to adres stacji z dopiskiem `/public`. Program nie zmienia ustawień Dire Wolfa; nadaje tylko obiekty i wiadomości, które wyślesz. Działa jako osobny użytkownik bez praw roota. Strona używa HTTP bez szyfrowania. Zakładka SA818 pojawia się, gdy istnieje `/opt/sa818/sa818.json` albo port jest wpisany w `config.toml` (sekcja `radio`). Do miksera potrzebny jest pakiet `alsa-utils`.
 
-**EN:** Anyone who opens the page can view it. Settings need a password and by default work only from the local network (and over Tailscale). The program does not control Dire Wolf and runs as its own user without root rights. The page uses plain HTTP. The SA818 tab appears when `/opt/sa818/sa818.json` exists or the port is set in `config.toml` (`radio` section). The mixer needs the `alsa-utils` package.
+**EN:** Anyone who opens the page can view it. Settings need a password and by default work only from the local network (and over Tailscale). To share the view, add `/public` to the station address. The program does not change the Dire Wolf configuration; it transmits only the objects and messages you send. It runs as its own user without root rights. The page uses plain HTTP. The SA818 tab appears when `/opt/sa818/sa818.json` exists or the port is set in `config.toml` (`radio` section). The mixer needs the `alsa-utils` package.
 
 ## Klawisze / Keys
 
-`R` `S` `P` `I` `U` `O` ekrany / screens · `↑` `↓` zasięg / range · `←` `→` okres / period
+`R` `S` `P` `T` `U` `H` `O` ekrany / screens · `+` `-` zoom · `←` `→` okres / period · `M` mapa / map · `C` powrót do stacji / back to the station
 
 ## Aktualizacja i odinstalowanie / Update and uninstall
 

@@ -9,7 +9,17 @@ call = ""
 # lat = 52.2300
 # lon = 21.0100
 town = ""                # miejscowosc pod znakiem
+# "repeater" = przemiennik albo inny automat, wiadomosci pisze operator ([messages] call);
+# "personal" = stacja indywidualna, jej znak jest tez znakiem operatora.
+type = "repeater"
 flag = true              # znak na tle flagi kraju
+
+[map]
+# Jasnosc w procentach, od 40 do 200. Wygodniej ustawisz ja na mapie przyciskiem ☼.
+background = 100         # podklad
+lines = 100              # kregi odleglosci
+# "auto" = stacja sama dociaga i odswieza mapy, "manual" = tylko na polecenie (Ustawienia, Mapy), np. przy drogim internecie w terenie.
+update = "auto"
 
 [audio]
 card = "0"               # karta z ADEVICE w direwolf.conf; poziomy zmienisz na stronie
@@ -17,6 +27,15 @@ card = "0"               # karta z ADEVICE w direwolf.conf; poziomy zmienisz na 
 [radio]
 # Port modulu SA818. Puste = z pliku /opt/sa818/sa818.json, "off" = bez modulu.
 port = ""
+
+[objects]
+kiss = "127.0.0.1:8001"                  # KISSPORT z direwolf.conf, tedy wlasne obiekty ida w radio
+server = "http://euro.aprs2.net:8080/"   # port APRS-IS tylko do wysylania
+
+[messages]
+call = ""                # znak operatora, np. "SP0ABC-5"; spod niego ida wiadomosci, puste = bez pisania.
+                         # Przy type = "personal" pomijany, bo piszesz spod znaku stacji.
+ack = false              # true = stacja sama potwierdza wiadomosci do operatora (nadaje bez pytania)
 
 [control]
 # Haslo otwiera ekran Ustawienia. Co najmniej 8 znakow. Puste = tylko podglad.
