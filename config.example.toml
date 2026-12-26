@@ -46,6 +46,8 @@ ack = false              # true = stacja sama potwierdza wiadomosci do operatora
 password = ""
 # Skad mozna sie zalogowac: "local" = z sieci lokalnej i przez Tailscale, "public" = takze z internetu.
 login = "local"
+# Wlasna nazwa strony logowania zamiast login: litery, cyfry i myslniki. Puste = login. Podglad go nie pokazuje, wiec zapamietaj.
+login_path = ""
 
 [direwolf]
 unit = "direwolf"        # usluga systemd, z ktorej dziennika czytamy
