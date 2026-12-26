@@ -21,6 +21,10 @@ lines = 100              # kregi odleglosci
 # "auto" = stacja sama dociaga i odswieza mapy, "manual" = tylko na polecenie (Ustawienia, Mapy), np. przy drogim internecie w terenie.
 update = "auto"
 
+[weather]
+# Czujniki pomijane na mapie pogody. Wylaczasz je w oknie stacji. Np. "SP0ABC:temp, SP0XYZ:humidity"; sa: temp, wind, pressure, humidity.
+ignore = ""
+
 [audio]
 card = "0"               # karta z ADEVICE w direwolf.conf; poziomy zmienisz na stronie
 

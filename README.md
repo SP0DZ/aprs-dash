@@ -5,11 +5,14 @@ _Dashboard for an APRS station running Dire Wolf — a single Go program, no web
 
 ![Radar](docs/radar.png)
 
+**Instrukcja ze zrzutami / Manual with screenshots:** [wiki](https://github.com/SP0DZ/aprs-dash/wiki) (PL · EN · DE · SV)
+
 ## Co to jest / What it is
 
 **PL:** Radar pokazuje na mapie stacje, które słyszy Twój digipeater lub iGate, ze śladami ruchu i drogą ostatniego pakietu.
 
 - **Trzy mapy:** sam zarys, własna mapa dróg zapisana na stacji (działa bez internetu) i OpenStreetMap. Zoom od 500 m do 400 km, śledzenie wybranej stacji.
+- **Pogoda na mapie:** temperatura, wiatr, ciśnienie i wilgotność ze stacji APRS, jako liczby i kolory. Odczyty zepsutych czujników program pomija sam, a możesz też wyłączyć pojedynczy czujnik ręcznie.
 - **Własne obiekty:** klikasz miejsce na mapie i nadajesz obiekt przez radio lub APRS-IS, z planem, edycją i odwołaniem.
 - **Wiadomości:** pisanie i odbieranie, z ponawianiem do potwierdzenia.
 - **Statystyki:** od doby do roku, zasięg w 16 kierunkach, kogo słychać wprost i kto powtarza Twój bikon.
@@ -19,6 +22,7 @@ _Dashboard for an APRS station running Dire Wolf — a single Go program, no web
 **EN:** The radar maps the stations your digipeater or iGate hears, with their tracks and the path of the latest packet.
 
 - **Three maps:** outline only, a road map stored on the station (works offline) and OpenStreetMap. Zoom from 500 m to 400 km; the map can follow a chosen station.
+- **Weather on the map:** temperature, wind, pressure and humidity from APRS stations, shown as numbers and colours. Readings of broken sensors are left out automatically, and you can switch off a single sensor by hand.
 - **Your own objects:** click a place on the map and send an object by radio or APRS-IS, with a schedule, editing and recall.
 - **Messages:** write and receive, repeated until confirmed.
 - **Statistics:** from a day to a year, range in 16 directions, who is heard directly and who repeats your beacon.
@@ -29,13 +33,17 @@ _Dashboard for an APRS station running Dire Wolf — a single Go program, no web
 |---|---|
 | ![Mapa OSM](docs/map-osm.png) | ![Statystyki](docs/state.png) |
 
+| Pogoda / Weather | Wyłączanie czujnika / Switching off a sensor |
+|---|---|
+| ![Pogoda](docs/weather.png) | ![Czujniki](docs/sensors.png) |
+
 | Własny obiekt / Your own object | Położenie stacji / Station position |
 |---|---|
 | ![Obiekt](docs/object.png) | ![Położenie](docs/set-place.png) |
 
 | Mapy na zapas / Maps for offline use | Pomoc / Help |
 |---|---|
-| ![Mapy](docs/set-maps.png) | ![Pomoc](docs/help-topic.png) |
+| ![Mapy](docs/set-maps.webp) | ![Pomoc](docs/help-topic.png) |
 
 | Stacje / Stations | Pakiety / Packets |
 |---|---|
@@ -76,7 +84,7 @@ Inny port / a different port: `sudo APRS_PORT=8080 sh install.sh`
 
 ## Klawisze / Keys
 
-`R` `S` `P` `T` `U` `H` `O` ekrany / screens · `+` `-` zoom · `←` `→` okres / period · `M` mapa / map · `C` powrót do stacji / back to the station
+`R` radar · `N` stacje / stations · `P` pakiety / packets · `S` statystyki / statistics · `U` ustawienia / settings · `H` pomoc / help · `O` credits · `+` `-` zoom · `←` `→` okres / period · `M` mapa / map · `W` pogoda / weather · `C` powrót do stacji / back to the station
 
 ## Aktualizacja i odinstalowanie / Update and uninstall
 
